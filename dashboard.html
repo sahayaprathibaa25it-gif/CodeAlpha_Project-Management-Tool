@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TaskFlow Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h2>📋 TaskFlow</h2>
+
+    <div>
+        Welcome, {{ username }}!
+        <a href="/logout">Logout</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <section class="welcome">
+        <h1>Project Management Dashboard</h1>
+        <p>Plan, organize and complete your work together.</p>
+    </section>
+
+    <section class="project-section">
+
+        <h2>My Projects</h2>
+
+        <div class="create-project">
+            <input id="projectName" placeholder="Project Name">
+            <input id="projectDescription"
+                   placeholder="Project Description">
+
+            <button onclick="createProject()">
+                + Create Project
+            </button>
+        </div>
+
+        <div class="project-list">
+            {% for project in projects %}
+                <button class="project-button"
+                    onclick="openProject({{ project.id }}, '{{ project.name|e }}')">
+                    {{ project.name }}
+                </button>
+            {% else %}
+                <p>No projects yet. Create your first project!</p>
+            {% endfor %}
+        </div>
+
+    </section>
+
+    <section id="boardSection" style="display:none">
+
+        <h2 id="boardTitle">Project Board</h2>
+
+        <div class="member-section">
+            <h3>Project Members</h3>
+            <input id="memberUsername"
+                   placeholder="Enter username to add">
+            <button onclick="addMember()">Add Member</button>
+            <div id="members"></div>
+        </div>
+
+        <div class="task-form">
+            <h3>Create New Task</h3>
+
+            <input id="taskTitle" placeholder="Task Title">
+            <input id="taskDescription"
+                   placeholder="Task Description">
+
+            <select id="taskAssignee">
+                <option value="">Unassigned</option>
+            </select>
+
+            <button onclick="createTask()">Add Task</button>
+        </div>
+
+        <h2>Task Board</h2>
+
+        <div class="board">
+
+            <div class="column">
+                <h3>📝 To Do</h3>
+                <div id="todo" class="task-list"></div>
+            </div>
+
+            <div class="column">
+                <h3>⚡ In Progress</h3>
+                <div id="progress" class="task-list"></div>
+            </div>
+
+            <div class="column">
+                <h3>✅ Done</h3>
+                <div id="done" class="task-list"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="notification-section">
+        <h2>🔔 Notifications</h2>
+        <div id="notifications"></div>
+    </section>
+
+</div>
+
+<!-- Task comments popup -->
+<div id="commentModal" class="modal">
+    <div class="modal-content">
+        <button onclick="closeComments()">Close</button>
+        <h2>Task Comments</h2>
+
+        <div id="commentList"></div>
+
+        <input id="commentInput"
+               placeholder="Write a comment">
+
+        <button onclick="addComment()">Send</button>
+    </div>
+</div>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="/static/script.js"></script>
+
+</body>
+</html>
